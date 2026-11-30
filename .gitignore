@@ -49,3 +49,6 @@ _ReSharper*/
 
 # Azure Functions local settings, if added later
 local.settings.json
+
+appsettings.Development.json
+appsettings.Production.json

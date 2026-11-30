@@ -435,3 +435,4 @@ C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\refint\A
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayerMVC.pdb
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayerMVC.genruntimeconfig.cache
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\ref\AppLayerMVC.dll
+C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\bin\Debug\net8.0\appsettings.Production.json

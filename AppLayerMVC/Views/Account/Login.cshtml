@@ -1,37 +1,63 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@model AppLayerMVC.Models.Account.LoginModel
+﻿@model AppLayerMVC.Models.Account.LoginModel
 
 @{
+    ViewData["Title"] = "Log in";
 }
 
-@Html.ValidationSummary()
-<h1>Login</h1>
+<main class="auth-page">
+    <div class="auth-card">
+        <section class="auth-brand-panel">
+            <a class="auth-brand" asp-controller="Home" asp-action="Index">AIUB TutorConnect</a>
+            <div class="auth-brand-content">
+                <span class="auth-icon" aria-hidden="true">🎓</span>
+                <h1>Learn together. Grow together.</h1>
+                <p>Connect with AIUB students who can help you learn or share what you know.</p>
+            </div>
+            <div class="auth-brand-dots" aria-hidden="true"></div>
+        </section>
 
-@if (ViewBag.LoginMessage is string message)
-{
-    <div class="alert alert-warning" role="alert">
-        @message
+        <section class="auth-form-panel">
+            <div class="auth-form-header">
+                <p class="auth-eyebrow">Welcome back</p>
+                <h2>Log in to your account</h2>
+                <p class="text-muted mb-0">Continue your learning journey with TutorConnect.</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <div class="alert alert-success" role="alert">@successMessage</div>
+            }
+
+            @if (ViewBag.LoginMessage is string message)
+            {
+                <div class="alert alert-warning" role="alert">@message</div>
+            }
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <form method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email address</label>
+                    <input asp-for="Email" class="form-control form-control-lg" autocomplete="email" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password" placeholder="Enter your password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label">Remember me for 7 days</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
+            </form>
+
+            <p class="auth-switch">New to TutorConnect? <a asp-controller="Account" asp-action="Registration">Create an account</a></p>
+        </section>
     </div>
-}
-<form action="" method="post">
-    @Html.AntiForgeryToken()
-    <input type="text" name="Email" value="@Model.Email" placeholder="Enter Email" class="form-control" />
-    <span class="text-danger">@Html.ValidationMessage("Email")</span>
-    <br />
-    <input type="password" name="Password" placeholder="Enter Password" class="form-control" />
-    <span class="text-danger">@Html.ValidationMessage("Password")</span>
-    <br />
-    <div class="form-check mb-3">
-        <input asp-for="RememberMe" class="form-check-input" />
-        <label asp-for="RememberMe" class="form-check-label">
-            Remember me for 7 days
-        </label>
-    </div>
-    <input type="submit" value="Login" class="btn btn-primary" />
-
-
-</form>
-
-<a href="/account/registration"> Don't Have an account? Create a new account </a>
+</main>

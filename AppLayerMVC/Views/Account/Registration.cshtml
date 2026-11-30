@@ -1,29 +1,60 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model AppLayerMVC.Models.Account.RegistrationModel
+
 @{
+    ViewData["Title"] = "Create an account";
 }
 
-<h1>Registration</h1>
+<main class="auth-page">
+    <div class="auth-card">
+        <section class="auth-brand-panel">
+            <a class="auth-brand" asp-controller="Home" asp-action="Index">AIUB TutorConnect</a>
+            <div class="auth-brand-content">
+                <span class="auth-icon" aria-hidden="true">🤝</span>
+                <h1>Your next connection starts here.</h1>
+                <p>Join a supportive student community where everyone can learn, teach, and succeed together.</p>
+            </div>
+            <div class="auth-brand-dots" aria-hidden="true"></div>
+        </section>
 
-@Html.ValidationSummary()
+        <section class="auth-form-panel">
+            <div class="auth-form-header">
+                <p class="auth-eyebrow">Get started</p>
+                <h2>Create your account</h2>
+                <p class="text-muted mb-0">Set up your profile and start connecting with AIUB students.</p>
+            </div>
 
-<form action="" method="post">
-    @Html.AntiForgeryToken()
-    <input type="text" name="UserName" value="@Model.UserName" placeholder="Enter Username" class="form-control" />
-    <span class="text-danger" >@Html.ValidationMessage("UserName")</span>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-    <input type="email" name="Email" value="@Model.Email" placeholder="Enter Email" class="form-control" />
-    <span class="text-danger" >@Html.ValidationMessage("Email")</span>
+            <form method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">Username</label>
+                    <input asp-for="UserName" class="form-control form-control-lg" autocomplete="username" placeholder="Choose a username" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
 
-    <input type="password" name="Password" placeholder="Enter Password" class="form-control" />
-    <span class="text-danger">@Html.ValidationMessage("Password")</span>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email address</label>
+                    <input asp-for="Email" class="form-control form-control-lg" autocomplete="email" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
 
-    <input type="password" name="ConfirmPassword" placeholder="Confirm Password" class="form-control" />
-    <span class="text-danger">@Html.ValidationMessage("ConfirmPassword")</span>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control form-control-lg" autocomplete="new-password" placeholder="At least 4 characters" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
 
-    <input type="submit" value="Register" class="btn btn-primary" />   
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                    <input asp-for="ConfirmPassword" class="form-control form-control-lg" autocomplete="new-password" placeholder="Re-enter your password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
 
-</form>
+                <button type="submit" class="btn btn-success btn-lg w-100">Create account</button>
+            </form>
 
-<a href="/account/login" >Already have an account? Login</a>
+            <p class="auth-switch">Already have an account? <a asp-controller="Account" asp-action="Login">Log in</a></p>
+        </section>
+    </div>
+</main>

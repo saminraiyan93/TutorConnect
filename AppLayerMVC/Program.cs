@@ -15,9 +15,17 @@ builder.Services.AddControllersWithViews();
 
 
 // DI for DbContext
+var connectionString = builder.Configuration.GetConnectionString("DBConn");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "The database connection string is not configured. Set ConnectionStrings__DBConn for the current environment.");
+}
+
 builder.Services.AddDbContext<TutorConnectContext>(opt =>
 {
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("DbConn"));
+    opt.UseSqlServer(connectionString);
 });
 
 // DI For AutoMapper
@@ -69,7 +77,7 @@ builder.Services
 
         options.Cookie.Name = "TutorConnect.UserAuth";
         options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
         options.Cookie.SameSite = SameSiteMode.Lax;
 
         options.ExpireTimeSpan = TimeSpan.FromDays(7);
