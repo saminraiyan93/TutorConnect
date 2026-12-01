@@ -40,9 +40,9 @@ button.accept-policy[b-1jpu7qddbu] {
 }
 
 .footer[b-1jpu7qddbu] {
-  position: absolute;
-  bottom: 0;
+  position: static;
+  flex-shrink: 0;
   width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+  white-space: normal;
+  line-height: inherit;
 }

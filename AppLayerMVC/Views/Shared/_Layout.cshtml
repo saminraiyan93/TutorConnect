@@ -45,7 +45,7 @@
     }
     else if (showNavbar)
     {
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary bg-gradient shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary bg-gradient shadow-sm site-navbar">
             <div class="container">
 
                 <!-- Brand -->
@@ -199,8 +199,8 @@
     @* ---------------- Global Navigation Ends Here --------------------------------------------- *@
 
 
-    <div class="container">
-        <main role="main" class="pb-3">
+    <div class="container site-content">
+        <main role="main" class="py-4">
             @if (TempData["SuccessMessage"] is string successMessage)
             {
                 <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
@@ -224,8 +224,9 @@
     </div>
 
     <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - TutorConnect - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <span>&copy; 2026 TutorConnect</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
