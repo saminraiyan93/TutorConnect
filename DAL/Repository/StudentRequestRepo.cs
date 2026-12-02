@@ -73,6 +73,29 @@ namespace DAL.Repository
             return data;
         }
 
+        public List<StudentRequest> SearchStudentRequestsWithInfo(string search)
+        {
+            var data = (from sr in db.StudentRequests
+                        .Include(sr => sr.User)
+                        .Include(sr => sr.Course)
+                        .ThenInclude(c => c.Department)
+                        .Where(sr => sr.PostStatus == "Active" &&
+                                     sr.Course.IsActive == "Active" &&
+                                     sr.Course.Department.IsActive == "Active" &&
+                                     (sr.Course.CourseName.Contains(search) ||
+                                      sr.Course.Department.DepartmentName.Contains(search) ||
+                                      sr.User.UserName.Contains(search) ||
+                                      sr.PostTitle.Contains(search) ||
+                                      (sr.TopicDescription != null && sr.TopicDescription.Contains(search)) ||
+                                      sr.CoverageType.Contains(search) ||
+                                      sr.TeachingMode.Contains(search) ||
+                                      sr.BudgetType.Contains(search) ||
+                                      sr.Availability.Contains(search)))
+                        .OrderByDescending(sr => sr.CreatedAt)
+                        select sr).ToList();
+            return data;
+        }
+
         public List<StudentRequest> GetAllStudentRequests()
         {
             return db.StudentRequests.ToList();

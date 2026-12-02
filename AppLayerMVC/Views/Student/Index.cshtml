@@ -1,4 +1,6 @@
-﻿@{
+﻿@model List<BLL.Models.StudentRequestInfoModel>
+
+@{
     ViewData["Title"] = "Find Students";
 }
 
@@ -21,18 +23,18 @@
         <div class="col-lg-8">
 
             <!-- Search -->
-            <div class="input-group mb-3">
-
-                <input type="text"
+            <form method="get" asp-controller="Student" asp-action="Index" class="input-group mb-3">
+                <input type="search"
+                       name="search"
+                       value="@ViewBag.Search"
                        class="form-control form-control-lg"
-                       placeholder="Search by course, student, or topic..." />
+                       placeholder="Search by course, student, or topic..."
+                       aria-label="Search student requests" />
 
-                <button class="btn btn-primary px-4"
-                        type="button">
+                <button class="btn btn-primary px-4" type="submit">
                     Search
                 </button>
-
-            </div>
+            </form>
 
 
             <!-- Filters -->
@@ -140,6 +142,15 @@
     <!-- Student Request Cards -->
     <div class="row g-4">
 
+        @if (Model.Count == 0)
+        {
+            <div class="col-12">
+                <div class="alert alert-info mb-0" role="status">
+                    No student requests matched your search.
+                </div>
+            </div>
+        }
+
         @foreach (var item in Model)
         {
             <div class="col-md-6 col-lg-4">
@@ -158,7 +169,7 @@
                             @if (item.UpdatedAt != null)
                             {
                                 <span class="text-nowrap">
-                                    Updated @item.UpdatedAt.ToString("dd MMM yyyy")
+                                    Updated @item.UpdatedAt.Value.ToString("dd MMM yyyy")
                                 </span>
                             }
 

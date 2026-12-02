@@ -46,6 +46,19 @@ namespace BLL.Service
             return mappedObj;
         }
 
+        public List<StudentRequestInfoModel> SearchStudentRequestsWithInfo(string search)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+            {
+                return GetAllStudentRequestsWithInfo();
+            }
+
+            search = search.Trim();
+            var data = repo.SearchStudentRequestsWithInfo(search);
+            var mappedObj = mapper.Map<List<StudentRequestInfoModel>>(data);
+            return mappedObj;
+        }
+
         public List<StudentRequestModel> GetAllStudentRequests()
         {
             var data = repo.GetAllStudentRequests();

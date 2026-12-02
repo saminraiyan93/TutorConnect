@@ -39,6 +39,19 @@ namespace BLL.Service
             return mappedObj;
         }
 
+        public List<TutorOfferingInfoModel> SearchTutorOfferingsWithInfo(string search)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+            {
+                return GetAllTutorOfferingsWithInfo();
+            }
+
+            search = search.Trim();
+            var data = repo.SearchTutorOfferingsWithInfo(search);
+            var mappedObj = mapper.Map<List<TutorOfferingInfoModel>>(data);
+            return mappedObj;
+        }
+
         public TutorOfferingInfoModel GetTutorOfferingWithInfoById(int id)
         {
             var data = repo.GetTutorOfferingWithInfoById(id);

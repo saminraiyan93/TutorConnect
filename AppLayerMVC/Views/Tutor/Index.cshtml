@@ -1,4 +1,6 @@
-﻿@{
+﻿@model List<BLL.Models.TutorOfferingInfoModel>
+
+@{
     ViewData["Title"] = "Find a Tutor";
 }
 
@@ -20,17 +22,18 @@
         <div class="col-lg-8">
 
             <!-- Search -->
-            <div class="input-group mb-3">
-
-                <input type="text"
+            <form method="get" asp-controller="Tutor" asp-action="Index" class="input-group mb-3">
+                <input type="search"
+                       name="search"
+                       value="@ViewBag.Search"
                        class="form-control form-control-lg"
-                       placeholder="Search by course, tutor, or topic..." />
+                       placeholder="Search by course, tutor, or topic..."
+                       aria-label="Search tutor offers" />
 
-                <button class="btn btn-primary px-4" type="button">
+                <button class="btn btn-primary px-4" type="submit">
                     Search
                 </button>
-
-            </div>
+            </form>
 
 
             <!-- Filters -->
@@ -128,6 +131,15 @@
     <!-- Tutor Offering Cards -->
     <div class="row g-4">
 
+        @if (Model.Count == 0)
+        {
+            <div class="col-12">
+                <div class="alert alert-info mb-0" role="status">
+                    No tutor offers matched your search.
+                </div>
+            </div>
+        }
+
         @foreach(var item in Model)
         {
             <!-- ========================= -->
@@ -149,7 +161,7 @@
                             @if (item.UpdatedAt != null)
                             {
                                 <span class="text-nowrap">
-                                    Updated @item.UpdatedAt.ToString("dd MMM yyyy")
+                                    Updated @item.UpdatedAt.Value.ToString("dd MMM yyyy")
                                 </span>
                             }
                         </div>
