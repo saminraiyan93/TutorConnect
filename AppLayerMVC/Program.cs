@@ -5,8 +5,10 @@ using DAL.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;  // authentication authorization
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Security.Claims;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -110,6 +112,128 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = (context, cancellationToken) =>
+    {
+        var path = context.HttpContext.Request.Path.Value;
+        var redirectPath = "/Account/Login";
+        var message = "too-many-requests";
+        var retryAfter = "60";
+
+        if (path == "/Account/Registration")
+        {
+            redirectPath = "/Account/Registration";
+            message = "too-many-registrations";
+            retryAfter = "900";
+        }
+        else if (path == "/Account/UpdateProfilePassword")
+        {
+            redirectPath = "/Account/Profile";
+            message = "too-many-password-updates";
+            retryAfter = "900";
+        }
+        else if (path == "/Tutor/PostTutoringRequest")
+        {
+            redirectPath = "/Tutor/PostTutoringRequest";
+            message = "too-many-tutor-offers";
+            retryAfter = "900";
+        }
+        else if (path == "/Student/PostStudentRequest")
+        {
+            redirectPath = "/Student/PostStudentRequest";
+            message = "too-many-student-requests";
+            retryAfter = "900";
+        }
+
+        context.HttpContext.Response.Headers.RetryAfter = retryAfter;
+        var redirectUri = QueryHelpers.AddQueryString(redirectPath, "message", message);
+
+        context.HttpContext.Response.Redirect(redirectUri);
+        return ValueTask.CompletedTask;
+    };
+
+    options.AddPolicy("login", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+
+    options.AddPolicy("registration", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(15),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+
+    options.AddPolicy("profile-password", httpContext =>
+    {
+        var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var ipAddress = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var partitionKey = string.IsNullOrWhiteSpace(userId)
+            ? ipAddress
+            : userId + ":" + ipAddress;
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey,
+            partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(15),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+
+    options.AddPolicy("tutor-offer-post", httpContext =>
+    {
+        var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var ipAddress = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var partitionKey = string.IsNullOrWhiteSpace(userId)
+            ? ipAddress
+            : userId + ":" + ipAddress;
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey,
+            partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(15),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+
+    options.AddPolicy("student-request-post", httpContext =>
+    {
+        var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var ipAddress = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var partitionKey = string.IsNullOrWhiteSpace(userId)
+            ? ipAddress
+            : userId + ":" + ipAddress;
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey,
+            partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(15),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            });
+    });
+});
+
 
 
 var app = builder.Build();
@@ -126,6 +250,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseRateLimiter();
 
 // Enable Session middleware
 app.UseSession();

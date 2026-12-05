@@ -17,6 +17,11 @@
 
         <div class="card-body p-4 p-md-5">
 
+            @if (ViewBag.PostMessage is string message)
+            {
+                <div class="alert alert-warning" role="alert">@message</div>
+            }
+
             <form asp-action="PostStudentRequest" method="post">
 
                 @if (!ViewData.ModelState.IsValid)

@@ -7,6 +7,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Session;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 
 
@@ -41,11 +42,16 @@ public class AccountController : Controller
         {
             ViewBag.LoginMessage = "You must log in to access that page.";
         }
+        else if (Request.Query["message"] == "too-many-requests")
+        {
+            ViewBag.LoginMessage = "Too many login attempts. Please try again in one minute.";
+        }
 
         return View(new LoginModel());
     }
 
     [HttpPost]
+    [EnableRateLimiting("login")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginModel LoginModel)   
     {
@@ -135,10 +141,16 @@ public class AccountController : Controller
     [HttpGet]
     public IActionResult Registration()
     {
+        if (Request.Query["message"] == "too-many-registrations")
+        {
+            ViewBag.RegistrationMessage = "Too many registration attempts. Please try again in 15 minutes.";
+        }
+
         return View(new RegistrationModel());   // value = @Model.UserName ,  value = @Model.Email ... initially Model can't be null. but UserName = null, Email = null can be true, thats why create an empty object
     }
 
     [HttpPost]
+    [EnableRateLimiting("registration")]
     [ValidateAntiForgeryToken]
     public IActionResult Registration(RegistrationModel RegistrationModel)
     {
@@ -189,6 +201,12 @@ public class AccountController : Controller
         if (user == null)
         {
             return NotFound();
+        }
+
+        if (Request.Query["message"] == "too-many-password-updates")
+        {
+            ViewBag.ProfileMessage = "Too many password update attempts. Please try again in 15 minutes.";
+            return ShowProfile(user, "password");
         }
 
         return ShowProfile(user);
@@ -271,6 +289,7 @@ public class AccountController : Controller
 
     [HttpPost]
     [Authorize]
+    [EnableRateLimiting("profile-password")]
     [ValidateAntiForgeryToken]
     public IActionResult UpdateProfilePassword(EditProfilePasswordModel EditProfilePasswordModel)
     {

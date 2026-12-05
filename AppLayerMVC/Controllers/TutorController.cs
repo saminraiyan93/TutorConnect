@@ -3,6 +3,7 @@ using BLL.Models;
 using BLL.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 
@@ -58,10 +59,16 @@ namespace AppLayerMVC.Controllers
             ViewBag.Courses = courses;
             ViewBag.UserName = HttpContext.Session.GetString("UserName");
 
+            if (Request.Query["message"] == "too-many-tutor-offers")
+            {
+                ViewBag.PostMessage = "Too many tutor offer attempts. Please try again in 15 minutes.";
+            }
+
             return View(new StudentRequestViewModel());
         }
 
         [HttpPost]
+        [EnableRateLimiting("tutor-offer-post")]
         [ValidateAntiForgeryToken]
         public IActionResult PostTutoringRequest(StudentRequestViewModel StudentRequestViewModel)
         {

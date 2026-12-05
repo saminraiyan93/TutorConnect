@@ -4,6 +4,7 @@ using BLL.Service;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 
 
@@ -56,10 +57,17 @@ namespace AppLayerMVC.Controllers
             var courses = courseService.GetAllCourseWithInfo();
             ViewBag.Courses = courses;
             ViewBag.UserName = HttpContext.Session.GetString("UserName");
+
+            if (Request.Query["message"] == "too-many-student-requests")
+            {
+                ViewBag.PostMessage = "Too many student request attempts. Please try again in 15 minutes.";
+            }
+
             return View(new TutorOfferingViewModel());
         }
 
         [HttpPost]
+        [EnableRateLimiting("student-request-post")]
         [ValidateAntiForgeryToken]
         public IActionResult PostStudentRequest(TutorOfferingViewModel TutorOfferingViewModel)
         {

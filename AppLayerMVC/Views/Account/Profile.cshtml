@@ -18,6 +18,11 @@
 
             @Html.ValidationSummary()
 
+            @if (ViewBag.ProfileMessage is string message)
+            {
+                <div class="alert alert-warning" role="alert">@message</div>
+            }
+
             <form asp-controller="Account" asp-action="UpdateProfileName" method="post" class="mb-4">
                 @Html.AntiForgeryToken()
 
