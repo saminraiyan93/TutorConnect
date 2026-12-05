@@ -23,18 +23,19 @@
         <div class="col-lg-8">
 
             <!-- Search -->
-            <form method="get" asp-controller="Student" asp-action="Index" class="input-group mb-3">
-                <input type="search"
-                       name="search"
-                       value="@ViewBag.Search"
-                       class="form-control form-control-lg"
-                       placeholder="Search by course, student, or topic..."
-                       aria-label="Search student requests" />
+            <form method="get" asp-controller="Student" asp-action="Index" class="search-filters-form">
+                <div class="input-group mb-3">
+                    <input type="search"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control form-control-lg"
+                           placeholder="Search by course, student, or topic..."
+                           aria-label="Search student requests" />
 
-                <button class="btn btn-primary px-4" type="submit">
-                    Search
-                </button>
-            </form>
+                    <button class="btn btn-primary px-4" type="submit">
+                        Search
+                    </button>
+                </div>
 
 
             <!-- Filters -->
@@ -68,16 +69,32 @@
 
                 <div class="col-md-4">
 
-                    <select class="form-select">
-                        <option selected>Sort By</option>
-                        <option>Newest</option>
-                        <option>Budget: Low to High</option>
-                        <option>Budget: High to Low</option>
+                    <select name="sort" class="form-select" aria-label="Sort student requests">
+                        @if (ViewBag.Sort == "budget-low")
+                        {
+                            <option value="newest">Newest</option>
+                            <option value="budget-low" selected>Budget: Low to High</option>
+                            <option value="budget-high">Budget: High to Low</option>
+                        }
+                        else if (ViewBag.Sort == "budget-high")
+                        {
+                            <option value="newest">Newest</option>
+                            <option value="budget-low">Budget: Low to High</option>
+                            <option value="budget-high" selected>Budget: High to Low</option>
+                        }
+                        else
+                        {
+                            <option value="newest" selected>Newest</option>
+                            <option value="budget-low">Budget: Low to High</option>
+                            <option value="budget-high">Budget: High to Low</option>
+                        }
                     </select>
 
                 </div>
 
             </div>
+
+            </form>
 
         </div>
 

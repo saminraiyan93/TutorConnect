@@ -41,13 +41,27 @@ namespace BLL.Service
 
         public List<TutorOfferingInfoModel> SearchTutorOfferingsWithInfo(string search)
         {
+            return SearchTutorOfferingsWithInfo(search, "newest");
+        }
+
+        public List<TutorOfferingInfoModel> SearchTutorOfferingsWithInfo(string search, string sort)
+        {
+            sort = sort?.Trim().ToLower() ?? "newest";
+
+            if (sort != "newest" && sort != "price-low" && sort != "price-high")
+            {
+                sort = "newest";
+            }
+
             if (string.IsNullOrWhiteSpace(search))
             {
-                return GetAllTutorOfferingsWithInfo();
+                var allData = repo.GetAllTutorOfferingsWithInfo(sort);
+                var allMappedObj = mapper.Map<List<TutorOfferingInfoModel>>(allData);
+                return allMappedObj;
             }
 
             search = search.Trim();
-            var data = repo.SearchTutorOfferingsWithInfo(search);
+            var data = repo.SearchTutorOfferingsWithInfo(search, sort);
             var mappedObj = mapper.Map<List<TutorOfferingInfoModel>>(data);
             return mappedObj;
         }

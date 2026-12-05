@@ -20,10 +20,11 @@ namespace AppLayerMVC.Controllers
             this.courseService = courseService;
             this.studentRequestService = studentRequestService;
         }
-        public IActionResult Index(string? search)
+        public IActionResult Index(string? search, string? sort)
         {
-            var tutorOffers = tutorOfferingService.SearchTutorOfferingsWithInfo(search);
+            var tutorOffers = tutorOfferingService.SearchTutorOfferingsWithInfo(search, sort);
             ViewBag.Search = search?.Trim();
+            ViewBag.Sort = sort?.Trim().ToLower();
             return View(tutorOffers);
         }
 

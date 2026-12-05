@@ -47,37 +47,73 @@ namespace DAL.Repository
 
         public List<TutorOffering> GetAllTutorOfferingsWithInfo()
         {
-            var data = (from t_o in db.TutorOfferings
-                        .Include(t_o => t_o.User)
-                        .Include(t_o => t_o.Course).ThenInclude(c => c.Department)
-                        .Where(t_o => t_o.PostStatus == "Active" &&
-                                      t_o.Course.IsActive == "Active" &&
-                                      t_o.Course.Department.IsActive == "Active")
-                        .OrderByDescending(t_o => t_o.CreatedAt)
-                        select t_o).ToList();
-            return data;
+            return GetAllTutorOfferingsWithInfo("newest");
+        }
+
+        public List<TutorOffering> GetAllTutorOfferingsWithInfo(string sort)
+        {
+            var data = db.TutorOfferings
+                .Include(t_o => t_o.User)
+                .Include(t_o => t_o.Course)
+                    .ThenInclude(c => c.Department)
+                .Where(t_o => t_o.PostStatus == "Active" &&
+                              t_o.Course.IsActive == "Active" &&
+                              t_o.Course.Department.IsActive == "Active");
+
+            if (sort == "price-low")
+            {
+                data = data.OrderBy(t_o => t_o.RateAmount);
+            }
+            else if (sort == "price-high")
+            {
+                data = data.OrderByDescending(t_o => t_o.RateAmount);
+            }
+            else
+            {
+                data = data.OrderByDescending(t_o => t_o.CreatedAt);
+            }
+
+            return data.ToList();
         }
 
         public List<TutorOffering> SearchTutorOfferingsWithInfo(string search)
         {
-            var data = (from t_o in db.TutorOfferings
-                        .Include(t_o => t_o.User)
-                        .Include(t_o => t_o.Course).ThenInclude(c => c.Department)
-                        .Where(t_o => t_o.PostStatus == "Active" &&
-                                      t_o.Course.IsActive == "Active" &&
-                                      t_o.Course.Department.IsActive == "Active" &&
-                                      (t_o.Course.CourseName.Contains(search) ||
-                                       t_o.Course.Department.DepartmentName.Contains(search) ||
-                                       t_o.User.UserName.Contains(search) ||
-                                       t_o.PostTitle.Contains(search) ||
-                                       (t_o.TopicDescription != null && t_o.TopicDescription.Contains(search)) ||
-                                       t_o.CoverageType.Contains(search) ||
-                                       t_o.TeachingMode.Contains(search) ||
-                                       t_o.PricingType.Contains(search) ||
-                                       t_o.Availability.Contains(search)))
-                        .OrderByDescending(t_o => t_o.CreatedAt)
-                        select t_o).ToList();
-            return data;
+            return SearchTutorOfferingsWithInfo(search, "newest");
+        }
+
+        public List<TutorOffering> SearchTutorOfferingsWithInfo(string search, string sort)
+        {
+            var data = db.TutorOfferings
+                .Include(t_o => t_o.User)
+                .Include(t_o => t_o.Course)
+                    .ThenInclude(c => c.Department)
+                .Where(t_o => t_o.PostStatus == "Active" &&
+                              t_o.Course.IsActive == "Active" &&
+                              t_o.Course.Department.IsActive == "Active" &&
+                              (t_o.Course.CourseName.Contains(search) ||
+                               t_o.Course.Department.DepartmentName.Contains(search) ||
+                               t_o.User.UserName.Contains(search) ||
+                               t_o.PostTitle.Contains(search) ||
+                               (t_o.TopicDescription != null && t_o.TopicDescription.Contains(search)) ||
+                               t_o.CoverageType.Contains(search) ||
+                               t_o.TeachingMode.Contains(search) ||
+                               t_o.PricingType.Contains(search) ||
+                               t_o.Availability.Contains(search)));
+
+            if (sort == "price-low")
+            {
+                data = data.OrderBy(t_o => t_o.RateAmount);
+            }
+            else if (sort == "price-high")
+            {
+                data = data.OrderByDescending(t_o => t_o.RateAmount);
+            }
+            else
+            {
+                data = data.OrderByDescending(t_o => t_o.CreatedAt);
+            }
+
+            return data.ToList();
         }
 
         public TutorOffering GetTutorOfferingWithInfoById(int id)

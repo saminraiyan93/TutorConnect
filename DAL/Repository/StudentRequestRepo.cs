@@ -61,39 +61,73 @@ namespace DAL.Repository
 
         public List<StudentRequest> GetAllStudentRequestsWithInfo()
         {
-            var data = (from sr in db.StudentRequests
-                        .Include(sr => sr.User)
-                       .Include(sr => sr.Course)
-                       .ThenInclude(c => c.Department)
-                         .Where(sr => sr.PostStatus == "Active" &&
-                                      sr.Course.IsActive == "Active" &&
-                                     sr.Course.Department.IsActive == "Active")
-                       .OrderByDescending(sr => sr.CreatedAt)
-                        select sr).ToList();
-            return data;
+            return GetAllStudentRequestsWithInfo("newest");
+        }
+
+        public List<StudentRequest> GetAllStudentRequestsWithInfo(string sort)
+        {
+            var data = db.StudentRequests
+                .Include(sr => sr.User)
+                .Include(sr => sr.Course)
+                    .ThenInclude(c => c.Department)
+                .Where(sr => sr.PostStatus == "Active" &&
+                             sr.Course.IsActive == "Active" &&
+                             sr.Course.Department.IsActive == "Active");
+
+            if (sort == "budget-low")
+            {
+                data = data.OrderBy(sr => sr.BudgetPerLecture);
+            }
+            else if (sort == "budget-high")
+            {
+                data = data.OrderByDescending(sr => sr.BudgetPerLecture);
+            }
+            else
+            {
+                data = data.OrderByDescending(sr => sr.CreatedAt);
+            }
+
+            return data.ToList();
         }
 
         public List<StudentRequest> SearchStudentRequestsWithInfo(string search)
         {
-            var data = (from sr in db.StudentRequests
-                        .Include(sr => sr.User)
-                        .Include(sr => sr.Course)
-                        .ThenInclude(c => c.Department)
-                        .Where(sr => sr.PostStatus == "Active" &&
-                                     sr.Course.IsActive == "Active" &&
-                                     sr.Course.Department.IsActive == "Active" &&
-                                     (sr.Course.CourseName.Contains(search) ||
-                                      sr.Course.Department.DepartmentName.Contains(search) ||
-                                      sr.User.UserName.Contains(search) ||
-                                      sr.PostTitle.Contains(search) ||
-                                      (sr.TopicDescription != null && sr.TopicDescription.Contains(search)) ||
-                                      sr.CoverageType.Contains(search) ||
-                                      sr.TeachingMode.Contains(search) ||
-                                      sr.BudgetType.Contains(search) ||
-                                      sr.Availability.Contains(search)))
-                        .OrderByDescending(sr => sr.CreatedAt)
-                        select sr).ToList();
-            return data;
+            return SearchStudentRequestsWithInfo(search, "newest");
+        }
+
+        public List<StudentRequest> SearchStudentRequestsWithInfo(string search, string sort)
+        {
+            var data = db.StudentRequests
+                .Include(sr => sr.User)
+                .Include(sr => sr.Course)
+                    .ThenInclude(c => c.Department)
+                .Where(sr => sr.PostStatus == "Active" &&
+                             sr.Course.IsActive == "Active" &&
+                             sr.Course.Department.IsActive == "Active" &&
+                             (sr.Course.CourseName.Contains(search) ||
+                              sr.Course.Department.DepartmentName.Contains(search) ||
+                              sr.User.UserName.Contains(search) ||
+                              sr.PostTitle.Contains(search) ||
+                              (sr.TopicDescription != null && sr.TopicDescription.Contains(search)) ||
+                              sr.CoverageType.Contains(search) ||
+                              sr.TeachingMode.Contains(search) ||
+                              sr.BudgetType.Contains(search) ||
+                              sr.Availability.Contains(search)));
+
+            if (sort == "budget-low")
+            {
+                data = data.OrderBy(sr => sr.BudgetPerLecture);
+            }
+            else if (sort == "budget-high")
+            {
+                data = data.OrderByDescending(sr => sr.BudgetPerLecture);
+            }
+            else
+            {
+                data = data.OrderByDescending(sr => sr.CreatedAt);
+            }
+
+            return data.ToList();
         }
 
         public List<StudentRequest> GetAllStudentRequests()

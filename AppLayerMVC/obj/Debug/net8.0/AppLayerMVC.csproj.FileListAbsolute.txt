@@ -428,7 +428,6 @@ C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\staticwe
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\swae.build.ex.cache
-C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayer.40021565.Up2Date
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayerMVC.dll
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\refint\AppLayerMVC.dll
@@ -436,3 +435,5 @@ C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayer
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\AppLayerMVC.genruntimeconfig.cache
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\ref\AppLayerMVC.dll
 C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\bin\Debug\net8.0\appsettings.Production.json
+C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\bin\Debug\net8.0\dotnet-tools.json
+C:\Users\Samin Raiyan\Desktop\TutorConnect\AppLayerMVC\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
