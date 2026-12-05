@@ -22,12 +22,15 @@ namespace AppLayerMVC.Controllers
             this.studentRequestService = studentRequestService;
             this.departmentService = departmentService;
         }
-        public IActionResult Index(string? search, string? sort, int? departmentId)
+        public IActionResult Index(string? search, string? sort, int? departmentId, int? courseId)
         {
-            var tutorOffers = tutorOfferingService.SearchTutorOfferingsWithInfo(search, sort, departmentId);
+            var tutorOffers = tutorOfferingService.SearchTutorOfferingsWithInfo(search, sort, departmentId, courseId);
             var departments = departmentService.GetAllActiveDepartments();
+            var courses = courseService.GetAllCourseWithInfo();
             ViewBag.Departments = departments;
+            ViewBag.Courses = courses;
             ViewBag.DepartmentId = departmentId;
+            ViewBag.CourseId = courseId;
             ViewBag.Search = search?.Trim();
             ViewBag.Sort = sort?.Trim().ToLower();
             return View(tutorOffers);

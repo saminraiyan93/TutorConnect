@@ -64,7 +64,7 @@ namespace DAL.Repository
             return GetAllStudentRequestsWithInfo("newest");
         }
 
-        public List<StudentRequest> GetAllStudentRequestsWithInfo(string sort, int? departmentId = null)
+        public List<StudentRequest> GetAllStudentRequestsWithInfo(string sort, int? departmentId = null, int? courseId = null)
         {
             var data = db.StudentRequests
                 .Include(sr => sr.User)
@@ -73,7 +73,8 @@ namespace DAL.Repository
                 .Where(sr => sr.PostStatus == "Active" &&
                              sr.Course.IsActive == "Active" &&
                              sr.Course.Department.IsActive == "Active" &&
-                             (!departmentId.HasValue || sr.Course.DepartmentId == departmentId.Value));
+                             (!departmentId.HasValue || sr.Course.DepartmentId == departmentId.Value) &&
+                             (!courseId.HasValue || sr.CourseId == courseId.Value));
 
             if (sort == "budget-low")
             {
@@ -96,7 +97,7 @@ namespace DAL.Repository
             return SearchStudentRequestsWithInfo(search, "newest");
         }
 
-        public List<StudentRequest> SearchStudentRequestsWithInfo(string search, string sort, int? departmentId = null)
+        public List<StudentRequest> SearchStudentRequestsWithInfo(string search, string sort, int? departmentId = null, int? courseId = null)
         {
             var data = db.StudentRequests
                 .Include(sr => sr.User)
@@ -106,6 +107,7 @@ namespace DAL.Repository
                              sr.Course.IsActive == "Active" &&
                              sr.Course.Department.IsActive == "Active" &&
                              (!departmentId.HasValue || sr.Course.DepartmentId == departmentId.Value) &&
+                             (!courseId.HasValue || sr.CourseId == courseId.Value) &&
                              (sr.Course.CourseName.Contains(search) ||
                               sr.Course.Department.DepartmentName.Contains(search) ||
                               sr.User.UserName.Contains(search) ||

@@ -51,7 +51,7 @@ namespace BLL.Service
             return SearchStudentRequestsWithInfo(search, "newest");
         }
 
-        public List<StudentRequestInfoModel> SearchStudentRequestsWithInfo(string search, string sort, int? departmentId = null)
+        public List<StudentRequestInfoModel> SearchStudentRequestsWithInfo(string search, string sort, int? departmentId = null, int? courseId = null)
         {
             sort = sort?.Trim().ToLower() ?? "newest";
 
@@ -62,13 +62,13 @@ namespace BLL.Service
 
             if (string.IsNullOrWhiteSpace(search))
             {
-                var allData = repo.GetAllStudentRequestsWithInfo(sort, departmentId);
+                var allData = repo.GetAllStudentRequestsWithInfo(sort, departmentId, courseId);
                 var allMappedObj = mapper.Map<List<StudentRequestInfoModel>>(allData);
                 return allMappedObj;
             }
 
             search = search.Trim();
-            var data = repo.SearchStudentRequestsWithInfo(search, sort, departmentId);
+            var data = repo.SearchStudentRequestsWithInfo(search, sort, departmentId, courseId);
             var mappedObj = mapper.Map<List<StudentRequestInfoModel>>(data);
             return mappedObj;
         }

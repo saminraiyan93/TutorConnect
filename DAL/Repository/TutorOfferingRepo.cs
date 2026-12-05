@@ -50,7 +50,7 @@ namespace DAL.Repository
             return GetAllTutorOfferingsWithInfo("newest");
         }
 
-        public List<TutorOffering> GetAllTutorOfferingsWithInfo(string sort, int? departmentId = null)
+        public List<TutorOffering> GetAllTutorOfferingsWithInfo(string sort, int? departmentId = null, int? courseId = null)
         {
             var data = db.TutorOfferings
                 .Include(t_o => t_o.User)
@@ -59,7 +59,8 @@ namespace DAL.Repository
                 .Where(t_o => t_o.PostStatus == "Active" &&
                               t_o.Course.IsActive == "Active" &&
                               t_o.Course.Department.IsActive == "Active" &&
-                              (!departmentId.HasValue || t_o.Course.DepartmentId == departmentId.Value));
+                              (!departmentId.HasValue || t_o.Course.DepartmentId == departmentId.Value) &&
+                              (!courseId.HasValue || t_o.CourseId == courseId.Value));
 
             if (sort == "price-low")
             {
@@ -82,7 +83,7 @@ namespace DAL.Repository
             return SearchTutorOfferingsWithInfo(search, "newest");
         }
 
-        public List<TutorOffering> SearchTutorOfferingsWithInfo(string search, string sort, int? departmentId = null)
+        public List<TutorOffering> SearchTutorOfferingsWithInfo(string search, string sort, int? departmentId = null, int? courseId = null)
         {
             var data = db.TutorOfferings
                 .Include(t_o => t_o.User)
@@ -92,6 +93,7 @@ namespace DAL.Repository
                               t_o.Course.IsActive == "Active" &&
                               t_o.Course.Department.IsActive == "Active" &&
                               (!departmentId.HasValue || t_o.Course.DepartmentId == departmentId.Value) &&
+                              (!courseId.HasValue || t_o.CourseId == courseId.Value) &&
                               (t_o.Course.CourseName.Contains(search) ||
                                t_o.Course.Department.DepartmentName.Contains(search) ||
                                t_o.User.UserName.Contains(search) ||
