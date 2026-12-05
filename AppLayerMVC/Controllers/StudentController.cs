@@ -15,16 +15,21 @@ namespace AppLayerMVC.Controllers
         StudentRequestService studentRequestService;
         CourseService courseService;
         TutorOfferingService tutorOfferingService;
+        DepartmentService departmentService;
 
-        public StudentController(StudentRequestService studentRequestService, CourseService courseService, TutorOfferingService tutorOfferingService)
+        public StudentController(StudentRequestService studentRequestService, CourseService courseService, TutorOfferingService tutorOfferingService, DepartmentService departmentService)
         {
             this.studentRequestService = studentRequestService;
             this.courseService = courseService;
             this.tutorOfferingService = tutorOfferingService;
+            this.departmentService = departmentService;
         }
-        public IActionResult Index(string? search, string? sort)
+        public IActionResult Index(string? search, string? sort, int? departmentId)
         {
-            var studentRequests = studentRequestService.SearchStudentRequestsWithInfo(search, sort);
+            var studentRequests = studentRequestService.SearchStudentRequestsWithInfo(search, sort, departmentId);
+            var departments = departmentService.GetAllActiveDepartments();
+            ViewBag.Departments = departments;
+            ViewBag.DepartmentId = departmentId;
             ViewBag.Search = search?.Trim();
             ViewBag.Sort = sort?.Trim().ToLower();
             return View(studentRequests);

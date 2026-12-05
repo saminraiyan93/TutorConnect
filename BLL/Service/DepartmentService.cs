@@ -28,6 +28,13 @@ namespace BLL.Service
             return mappedObj;
         }
 
+        public List<DepartmentModel> GetAllActiveDepartments()
+        {
+            var data = repo.GetAllActiveDepartments();
+            var mappedObj = mapper.Map<List<DepartmentModel>>(data);
+            return mappedObj;
+        }
+
         public DepartmentModel GetDepartmentById(int id)
         {
             var data = repo.GetDepartmentById(id);

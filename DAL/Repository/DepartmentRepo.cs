@@ -21,6 +21,14 @@ namespace DAL.Repository
             return db.Departments.ToList();
         }
 
+        public List<Department> GetAllActiveDepartments()
+        {
+            var data = (from d in db.Departments
+                        where d.IsActive == "Active"
+                        select d).ToList();
+            return data;
+        }
+
         public Department GetDepartmentById(int id)
         {
             var data = db.Departments.Find(id);

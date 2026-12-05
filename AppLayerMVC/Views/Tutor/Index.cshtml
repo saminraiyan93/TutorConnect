@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Find a Tutor";
+    int? selectedDepartmentId = ViewBag.DepartmentId;
 }
 
 <div class="container py-5">
@@ -41,13 +42,26 @@
             <div class="row g-2">
 
                 <div class="col-md-4">
-                    <select class="form-select">
-                        <option selected>All Departments</option>
-                        <option>CSE</option>
-                        <option>EEE</option>
-                        <option>COE</option>
-                        <option>IPE</option>
-                        <option>Other</option>
+                    <select name="departmentId" class="form-select" aria-label="Filter by department">
+                        @if (selectedDepartmentId == null)
+                        {
+                            <option value="" selected>All Departments</option>
+                        }
+                        else
+                        {
+                            <option value="">All Departments</option>
+                        }
+                        @foreach (var department in ViewBag.Departments)
+                        {
+                            if (department.DepartmentId == selectedDepartmentId)
+                            {
+                                <option value="@department.DepartmentId" selected>@department.DepartmentName</option>
+                            }
+                            else
+                            {
+                                <option value="@department.DepartmentId">@department.DepartmentName</option>
+                            }
+                        }
                     </select>
                 </div>
 

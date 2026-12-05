@@ -50,7 +50,7 @@ namespace DAL.Repository
             return GetAllTutorOfferingsWithInfo("newest");
         }
 
-        public List<TutorOffering> GetAllTutorOfferingsWithInfo(string sort)
+        public List<TutorOffering> GetAllTutorOfferingsWithInfo(string sort, int? departmentId = null)
         {
             var data = db.TutorOfferings
                 .Include(t_o => t_o.User)
@@ -58,7 +58,8 @@ namespace DAL.Repository
                     .ThenInclude(c => c.Department)
                 .Where(t_o => t_o.PostStatus == "Active" &&
                               t_o.Course.IsActive == "Active" &&
-                              t_o.Course.Department.IsActive == "Active");
+                              t_o.Course.Department.IsActive == "Active" &&
+                              (!departmentId.HasValue || t_o.Course.DepartmentId == departmentId.Value));
 
             if (sort == "price-low")
             {
@@ -81,7 +82,7 @@ namespace DAL.Repository
             return SearchTutorOfferingsWithInfo(search, "newest");
         }
 
-        public List<TutorOffering> SearchTutorOfferingsWithInfo(string search, string sort)
+        public List<TutorOffering> SearchTutorOfferingsWithInfo(string search, string sort, int? departmentId = null)
         {
             var data = db.TutorOfferings
                 .Include(t_o => t_o.User)
@@ -90,6 +91,7 @@ namespace DAL.Repository
                 .Where(t_o => t_o.PostStatus == "Active" &&
                               t_o.Course.IsActive == "Active" &&
                               t_o.Course.Department.IsActive == "Active" &&
+                              (!departmentId.HasValue || t_o.Course.DepartmentId == departmentId.Value) &&
                               (t_o.Course.CourseName.Contains(search) ||
                                t_o.Course.Department.DepartmentName.Contains(search) ||
                                t_o.User.UserName.Contains(search) ||
