@@ -19,14 +19,44 @@ namespace AppLayerAPI.Controllers
         public IActionResult GetAllUsers()
         {
             var data = service.GetAllUsers();
-            return Ok(data);
+            var response = data.Select(user => new UserResponseModel
+            {
+                UserId = user.UserId,
+                UserName = user.UserName,
+                Email = user.Email,
+                Role = user.Role,
+                AccountStatus = user.AccountStatus,
+                CreatedAt = user.CreatedAt,
+                UpdatedAt = user.UpdatedAt,
+                RestrictedUntil = user.RestrictedUntil
+            }).ToList();
+
+            return Ok(response);
         }
 
         [HttpGet("{id}")]
         public IActionResult GetUserById(int id)
         {
             var data = service.GetUserById(id);
-            return Ok(data);
+
+            if (data == null)
+            {
+                return NotFound();
+            }
+
+            var response = new UserResponseModel
+            {
+                UserId = data.UserId,
+                UserName = data.UserName,
+                Email = data.Email,
+                Role = data.Role,
+                AccountStatus = data.AccountStatus,
+                CreatedAt = data.CreatedAt,
+                UpdatedAt = data.UpdatedAt,
+                RestrictedUntil = data.RestrictedUntil
+            };
+
+            return Ok(response);
         }
 
         [HttpPost]
@@ -47,12 +77,18 @@ namespace AppLayerAPI.Controllers
         {
             var data = service.UpdateUser(UserModel);
 
-            if (data)
+            if (!data)
             {
-                return Ok("User Updated Successfully!");
+                return BadRequest("User Update Failed!");
             }
 
-            return BadRequest("User Update Failed!");
+            if (!string.IsNullOrWhiteSpace(UserModel.Password) &&
+                !service.UpdatePassword(UserModel.UserId, UserModel.Password))
+            {
+                return BadRequest("Password Update Failed!");
+            }
+
+            return Ok("User Updated Successfully!");
         }
 
         [HttpDelete("{id}")]

@@ -15,11 +15,13 @@ namespace BLL.Service
     {
         UserRepo repo;
         IMapper mapper;
+        PasswordService passwordService;
 
-        public UserService(UserRepo repo, IMapper mapper)
+        public UserService(UserRepo repo, IMapper mapper, PasswordService passwordService)
         {
             this.repo = repo;
             this.mapper = mapper;
+            this.passwordService = passwordService;
         }
 
         public List<UserModel> GetAllUsers()
@@ -52,6 +54,7 @@ namespace BLL.Service
             obj.Role = "User";
 
             var mappedObj = mapper.Map<User>(obj);
+            mappedObj.Password = passwordService.HashPassword(mappedObj, obj.Password);
             var data = repo.CreateUser(mappedObj);
             return data;
         }
@@ -62,6 +65,19 @@ namespace BLL.Service
             var mappedObj = mapper.Map<User>(obj);
             var data = repo.UpdateUser(mappedObj);
             return data;
+        }
+
+        public bool UpdatePassword(int userId, string password)
+        {
+            var user = repo.GetUserById(userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            var passwordHash = passwordService.HashPassword(user, password);
+            return repo.UpdatePassword(userId, passwordHash, DateTime.UtcNow);
         }
 
         public bool DeleteUser(int id)

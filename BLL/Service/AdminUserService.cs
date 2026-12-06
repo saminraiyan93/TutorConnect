@@ -14,11 +14,13 @@ public class AdminUserService
 {
     private readonly AdminUserRepo repo;
     private readonly IMapper mapper;
+    private readonly PasswordService passwordService;
 
-    public AdminUserService(AdminUserRepo repo, IMapper mapper)
+    public AdminUserService(AdminUserRepo repo, IMapper mapper, PasswordService passwordService)
     {
         this.repo = repo;
         this.mapper = mapper;
+        this.passwordService = passwordService;
     }
 
     public List<UserModel> GetAllUsers()
@@ -64,12 +66,13 @@ public class AdminUserService
         {
             UserName = model.UserName,
             Email = model.Email,
-            Password = model.Password,
             Role = "Admin",
             AccountStatus = "Active",
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
+
+        user.Password = passwordService.HashPassword(user, model.Password);
 
         return repo.CreateAdmin(user);
     }

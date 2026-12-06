@@ -70,10 +70,23 @@ namespace DAL.Repository
 
             exUser.UserName = user.UserName;
             exUser.Email = user.Email;
-            exUser.Password = user.Password;
             exUser.Role = user.Role;
             exUser.AccountStatus = user.AccountStatus;
             exUser.UpdatedAt = user.UpdatedAt;
+            return db.SaveChanges() > 0;
+        }
+
+        public bool UpdatePassword(int userId, string passwordHash, DateTime updatedAt)
+        {
+            var user = db.Users.Find(userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            user.Password = passwordHash;
+            user.UpdatedAt = updatedAt;
             return db.SaveChanges() > 0;
         }
 
@@ -85,10 +98,9 @@ namespace DAL.Repository
         }
 
 
-        // FOR MVC Login
-        public User GetUserByEmailAndPassword(string email, string password)
+        public User GetUserByEmail(string email)
         {
-            var user = db.Users.FirstOrDefault(u => u.Email == email && u.Password == password);
+            var user = db.Users.FirstOrDefault(u => u.Email == email);
             if (user != null &&
                 user.AccountStatus == "Restricted" &&
                 user.RestrictedUntil.HasValue &&
