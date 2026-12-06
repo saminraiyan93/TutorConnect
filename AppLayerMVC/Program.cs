@@ -7,8 +7,10 @@ using Microsoft.AspNetCore.Authentication.Cookies;  // authentication authorizat
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+using DAL.EF.Tables;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +38,7 @@ builder.Services.AddAutoMapper(typeof(MappingProfile));
 // Add Scope
 builder.Services.AddScoped<CourseRepo>();
 builder.Services.AddScoped<UserRepo>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<DepartmentRepo>();
 builder.Services.AddScoped<StudentRequestRepo>();
 builder.Services.AddScoped<TutorOfferingRepo>();
@@ -47,6 +50,7 @@ builder.Services.AddScoped<AdminReportRepo>();
 
 builder.Services.AddScoped<CourseService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<DepartmentService>();
 builder.Services.AddScoped<StudentRequestService>();
 builder.Services.AddScoped<TutorOfferingService>();

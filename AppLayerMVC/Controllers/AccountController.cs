@@ -311,10 +311,7 @@ public class AccountController : Controller
             return ShowProfile(user, "password");
         }
 
-        user.Password = EditProfilePasswordModel.Password;
-        user.UpdatedAt = DateTime.Now;
-
-        if (service.UpdateUser(user))
+        if (service.UpdatePassword(userId, EditProfilePasswordModel.Password))
         {
             TempData["SuccessMessage"] = "Password updated successfully.";
             return RedirectToAction("Profile");
